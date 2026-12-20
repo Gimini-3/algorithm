@@ -1,73 +1,36 @@
-	import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.StringTokenizer;
- 
-public class Main {
-	public static void main(String[] args) throws IOException {
-		String[][] grade = new String[20][3];
-		
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		
-		double sumGrade = 0;
-		double sumScore = 0;
-		
-		for(int i = 0 ; i < 20 ; i++) {
-			StringTokenizer st = new StringTokenizer(br.readLine(), " ");
-			
-			grade[i][0] = st.nextToken();
-			grade[i][1] = st.nextToken();
-			grade[i][2] = st.nextToken();
-			
-			if(!grade[i][2].equals("P")) {
-				sumScore += calcGrade(Double.parseDouble(grade[i][1]), grade[i][2]);
-				sumGrade += Double.parseDouble(grade[i][1]);
-			}
-		}
-		
-		if(sumScore != 0) {
-			sumScore /= sumGrade;
-		}
-		
-		System.out.printf("%f", sumScore);
-	}
-	
-	private static double calcGrade(double score, String grade) {
-		double sum = 0;
-		
-		switch (grade) {
-		case "A+":
-			sum = score * 4.5;
-			break;
-			
-		case "A0":
-			sum = score * 4.0;
-			break;
-			
-		case "B+":
-			sum = score * 3.5;
-			break;
-			
-		case "B0":
-			sum = score * 3.0;
-			break;
-			
-		case "C+":
-			sum = score * 2.5;
-			break;
-			
-		case "C0":
-			sum = score * 2.0;
-			break;
-			
-		case "D+":
-			sum = score * 1.5;
-			break;
-			
-		case "D0":
-			sum = score * 1.0;
-			break;
-		}
-		return sum;
-	}
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Main {
+    public static void main(String[] args) throws IOException{
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st;
+
+        HashMap<String,Float> map = new HashMap<>();
+        map.put("A+",4.5f);
+        map.put("A0",4.0f);
+        map.put("B+",3.5f);
+        map.put("B0",3.0f);
+        map.put("C+",2.5f);
+        map.put("C0",2.0f);
+        map.put("D+",1.5f);
+        map.put("D0",1.0f);
+        map.put("F", 0.0f);
+        float sum = 0.0f;
+        float sum2 = 0.0f;
+        for(int i=0;i<20;i++){
+            st=new StringTokenizer(br.readLine());
+          st.nextToken();
+            float f= Float.parseFloat(st.nextToken());
+            String grade = st.nextToken();
+            if(grade.equals("P")){
+                continue;
+            }
+            sum+=f*map.get(grade);
+            sum2+=f;
+        }
+
+        System.out.println(sum/sum2);
+    }
 }
